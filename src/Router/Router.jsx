@@ -55,10 +55,6 @@ export const router = createBrowserRouter([
         element: <PackageDetailsPage></PackageDetailsPage>,
       },
       {
-        path: "/OurPackagesFrom",
-        element: <OurPackagesFrom></OurPackagesFrom>,
-      },
-      {
         path: "/OurPackagesDetails/:id",
         element: <OurPackagesDetails></OurPackagesDetails>,
         loader: ({ params }) =>
@@ -195,6 +191,10 @@ export const router = createBrowserRouter([
             <AdminDashboard />
           </AdminRoute>
         ),
+      },
+      {
+        path: "OurPackagesFrom",
+        element: <AdminRoute><OurPackagesFrom></OurPackagesFrom></AdminRoute>,
       },
     ],
   },

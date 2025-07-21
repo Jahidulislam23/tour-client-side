@@ -1,15 +1,26 @@
 import React from "react";
-import { FaUserEdit, FaClipboardList, FaTasks, FaUsers, FaTachometerAlt } from "react-icons/fa";
+import {
+  FaUserEdit,
+  FaClipboardList,
+  FaTasks,
+  FaUsers,
+  FaTachometerAlt,
+  FaPlusCircle,
+} from "react-icons/fa";
 import { NavLink, Outlet } from "react-router";
 import { AiFillHome } from "react-icons/ai";
 import { MdLibraryBooks } from "react-icons/md";
 import { BsFillJournalBookmarkFill } from "react-icons/bs";
-import { HiOutlineCreditCard, HiOutlineUserCircle } from "react-icons/hi";
+import { HiOutlineCreditCard } from "react-icons/hi";
 import useUserRole from "../Hooks/useUserRole";
+import Loading from "../Components/Loading/Loading";
 
 const DashboardLayout = () => {
   const { role, roleLoading } = useUserRole();
   // console.log(role);
+  if (roleLoading) {
+    return <Loading />;
+  }
   return (
     <div className="drawer lg:drawer-open">
       <input id="my-drawer-3" type="checkbox" className="drawer-toggle" />
@@ -61,7 +72,7 @@ const DashboardLayout = () => {
               Home
             </NavLink>
           </li>
-          {!roleLoading && role !== "admin" && role !=='tour-guide' && (
+          {!roleLoading && role !== "admin" && role !== "tour-guide" && (
             <>
               <li>
                 <NavLink
@@ -84,18 +95,6 @@ const DashboardLayout = () => {
                 >
                   <FaClipboardList className="inline mr-2 text-xl text-orange-500" />
                   Tourist Book
-                </NavLink>
-              </li>
-
-              <li>
-                <NavLink
-                  className={({ isActive }) =>
-                    isActive ? "text-blue-500" : ""
-                  }
-                  to="/dashboard/MyAssignedTours"
-                >
-                  <FaTasks className="inline mr-2 text-xl text-blue-500" />
-                  My Assigned Tours
                 </NavLink>
               </li>
 
@@ -143,6 +142,17 @@ const DashboardLayout = () => {
                   className={({ isActive }) =>
                     isActive ? "text-blue-500" : ""
                   }
+                  to="/dashboard/MyAssignedTours"
+                >
+                  <FaTasks className="inline mr-2 text-xl text-blue-500" />
+                  My Assigned Tours
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  className={({ isActive }) =>
+                    isActive ? "text-blue-500" : ""
+                  }
                   to="/dashboard/addStory"
                 >
                   <MdLibraryBooks className="inline mr-2 text-xl text-pink-500" />
@@ -160,14 +170,13 @@ const DashboardLayout = () => {
                   Manage Stories
                 </NavLink>
               </li>
-              
             </>
           )}
 
           {/* admin  */}
           {!roleLoading && role === "admin" && (
             <>
-            <li>
+              <li>
                 <NavLink
                   className={({ isActive }) =>
                     isActive ? "text-blue-500" : ""
@@ -176,6 +185,19 @@ const DashboardLayout = () => {
                 >
                   <FaTachometerAlt className="text-xl text-blue-500" />
                   Admin Dashboard
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  className={({ isActive }) =>
+                    `flex items-center gap-2 px-2 py-1 ${
+                      isActive ? "text-blue-500 font-semibold" : "text-gray-600"
+                    }`
+                  }
+                  to="/dashboard/OurPackagesFrom"
+                >
+                  <FaPlusCircle className="text-xl text-blue-500" />
+                  <span>Add Packages Form</span>
                 </NavLink>
               </li>
               <li>
@@ -200,7 +222,7 @@ const DashboardLayout = () => {
                   Manege Candidates
                 </NavLink>
               </li>
-              
+
               <li>
                 <NavLink
                   className={({ isActive }) =>
@@ -214,8 +236,6 @@ const DashboardLayout = () => {
               </li>
             </>
           )}
-
-          
         </ul>
       </div>
     </div>

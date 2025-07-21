@@ -18,7 +18,7 @@ const useUserRole = () => {
             return res.data.role
         },
     })
-    return {role,roleLoading:authLoading || roleLoading,refetch};
+    return {role,roleLoading:  roleLoading,refetch};
 };
 
 export default useUserRole;

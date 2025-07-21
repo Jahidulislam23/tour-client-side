@@ -205,14 +205,7 @@ const Navbar = () => {
             </>
           }
           
-          <li>
-            <NavLink
-              className={({ isActive }) => (isActive ? " text-blue-500" : "")}
-              to="/OurPackagesFrom"
-            >
-              Add-Packages-From
-            </NavLink>
-          </li>
+          
           {/* <li>
             <NavLink
               className={({ isActive }) => (isActive ? "text-blue-500" : "")}

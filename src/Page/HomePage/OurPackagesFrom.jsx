@@ -63,7 +63,7 @@ const OurPackagesFrom = () => {
     }
   };
   return (
-    <div className="min-h-screen flex justify-center items-center bg-base-200 p-4">
+    <div className="min-h-screen flex justify-center items-center bg-base-500 p-4">
     <div
       className="max-w-6xl mx-auto p-6 rounded shadow-lg
                     bg-white dark:bg-gray-900
