@@ -1,11 +1,11 @@
 import axios from "axios";
 
 const axiosInStance = axios.create({
-    baseURL:`http://localhost:5000/`
-})
+  baseURL: `https://assignmen-12-server-side.vercel.app`,
+});
 
 const UseAxios = () => {
-    return axiosInStance
+  return axiosInStance;
 };
 
 export default UseAxios;

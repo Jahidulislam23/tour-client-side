@@ -2,10 +2,14 @@ import React from "react";
 import UseAuth from "../Hooks/UseAuth";
 import Swal from "sweetalert2";
 import UseAxios from "../Hooks/UseAxios";
+import { useLocation, useNavigate } from "react-router";
 
 const SocialLogin = () => {
   const axiosInStance = UseAxios();
     const {signInWithGoogle} = UseAuth();
+      const location = useLocation();
+  const navigate = useNavigate()
+  const from =location.state?.from || '/';
     const handleGoogleSigIn = () => {
         signInWithGoogle()
         .then(async(result) => {
@@ -13,7 +17,9 @@ const SocialLogin = () => {
         console.log(result.user);
         const userInfo={
           email:user.email,
-          role:'user',
+          role:'tourist',
+          name:user.displayName,
+          photo:user.photoURL,
           created_at:new Date().toISOString(),
           last_login:new Date().toISOString(),
         }
@@ -34,6 +40,7 @@ const SocialLogin = () => {
           icon: "success",
           title: "Google login successfully",
         });
+        navigate(from)
       })
       .catch((error) => {
         console.log(error);

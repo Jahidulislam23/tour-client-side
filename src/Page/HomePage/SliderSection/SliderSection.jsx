@@ -52,16 +52,16 @@ export default function App() {
         </SwiperSlide>
         <SwiperSlide>
           {/* ai teke pik url change korte hobe */}
-            <img className='w-full h-200' src="https://i.ibb.co/wvY51m6/woman-desk-with-laptop-credit-card.jpg" alt="" />
+            <img className='w-full h-200' src="https://i.ibb.co/KxzN86LV/shihab-hossain-Fy-FBq-OOKIMM-unsplash.jpg" alt="" />
             
             <button className='btn btn-secondary '>Learn More</button>
         </SwiperSlide>
         <SwiperSlide>
-            <img className='w-full h-200' src="https://i.ibb.co/PvCm05gq/colleagues-discussing-new-ideas-business-meeting.jpg" alt="" />
+            <img className='w-full h-200' src="https://i.ibb.co/FLsYDqNW/sabbir-ahmed-Av-GCGMMu9-XU-unsplash.jpg" alt="" />
             <button className='btn btn-secondary '>Learn More</button>
         </SwiperSlide>
         <SwiperSlide>
-            <img className='w-full h-200' src="https://i.ibb.co/1GcfCfb1/people-correcting-charts.jpg" alt="" />
+            <img className='w-full h-200' src="https://i.ibb.co/twsJWGMk/amjad-rana-Mr-KPi-yaj-C0-unsplash.jpg" alt="" />
             
             <button className='btn btn-secondary '>Learn More</button>
         </SwiperSlide>

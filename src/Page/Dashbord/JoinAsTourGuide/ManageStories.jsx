@@ -17,9 +17,12 @@ const ManageStories = () => {
 
     if (confirm.isConfirmed) {
       try {
-        const res = await fetch(`http://localhost:5000/api/stories/${id}`, {
-          method: "DELETE",
-        });
+        const res = await fetch(
+          `https://assignmen-12-server-side.vercel.app/api/stories/${id}`,
+          {
+            method: "DELETE",
+          }
+        );
         const result = await res.json();
         if (result.deletedCount > 0) {
           Swal.fire("Deleted!", "Your story has been removed.", "success");
@@ -51,6 +54,7 @@ const ManageStories = () => {
           <div className="card-body items-center text-center">
             <h2 className="card-title">{story.title}</h2>
             <p>{story.content}</p>
+            <p>{story.email}</p>
             <p className="text-sm text-gray-500">
               {new Date(story.createdAt).toLocaleString()}
             </p>

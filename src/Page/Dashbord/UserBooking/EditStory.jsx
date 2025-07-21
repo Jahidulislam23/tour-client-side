@@ -11,7 +11,7 @@ const EditStory = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/stories/${id}`)
+    fetch(`https://assignmen-12-server-side.vercel.app/api/stories/${id}`)
       .then((res) => res.json())
       .then((story) => {
         setValue("title", story.title);
@@ -30,11 +30,14 @@ const EditStory = () => {
     };
 
     try {
-      const res = await fetch(`http://localhost:5000/api/stories/${id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(updatedStory),
-      });
+      const res = await fetch(
+        `https://assignmen-12-server-side.vercel.app/api/stories/${id}`,
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(updatedStory),
+        }
+      );
 
       const result = await res.json();
       if (result.modifiedCount > 0) {

@@ -1,7 +1,7 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import UseAuth from "../Hooks/UseAuth";
-import { Link} from "react-router";
+import { Link, useLocation, useNavigate} from "react-router";
 import SocialLogin from "./SocialLogin";
 import Swal from "sweetalert2";
 
@@ -12,6 +12,9 @@ const Login = () => {
     formState: { errors },
   } = useForm();
   const {signIn} = UseAuth()
+  const location = useLocation();
+  const navigate = useNavigate()
+  const from =location.state?.from || '/';
 
   const onSubmit = (data) => {
     console.log(data)
@@ -33,12 +36,14 @@ const Login = () => {
                 icon: "success",
                 title: " login successfully",
               });
+              navigate(from)
     })
     .catch((error)=>{
       console.log(error)
     })
   };
   return (
+    <div className="min-h-screen flex justify-center items-center bg-base-200 p-4">
     <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
       <div className="card-body">
         <h1 className="text-2xl font-bold">Please login</h1>
@@ -81,6 +86,7 @@ const Login = () => {
         </form>
         <SocialLogin></SocialLogin>
       </div>
+    </div>
     </div>
   );
 };

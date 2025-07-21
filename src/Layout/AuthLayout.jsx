@@ -1,6 +1,7 @@
 import React from "react";
 import { Outlet } from "react-router";
 import Navbar from "../Components/Navbar/Navbar";
+import logo from '../assets/lotties'
 
 
 const AuthLayout = () => {
@@ -15,10 +16,10 @@ const AuthLayout = () => {
         </div>
       <div className="hero-content flex-col lg:flex-row-reverse">
         <div className="flex-1">
-            {/* <img
-          src={authImg}
-          className="max-w-sm rounded-lg shadow-2xl"
-        /> */}
+            <img
+          src={logo}
+          className=""
+        />
         </div>
         <div className="flex-1">
           <Outlet></Outlet>

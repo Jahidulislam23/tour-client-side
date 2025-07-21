@@ -89,20 +89,54 @@ const Navbar = () => {
                 Home
               </NavLink>
             </li>
-            <li>
-            <NavLink
-              className={({ isActive }) => (isActive ? " text-blue-500" : "")}
-              to="/packageDetails"
-            >
-              packageDetails
-            </NavLink>
-          </li>
+            
             <li>
             <NavLink
               className={({ isActive }) => (isActive ? " text-blue-500" : "")}
               to="/OurPackagesFrom"
             >
               Our-Packages-From
+            </NavLink>
+          </li>
+          {/* <li>
+            <NavLink
+              className={({ isActive }) => (isActive ? "text-blue-500" : "")}
+              to="/tourGuidesSection"
+            >
+              Tour GuidesSection
+            </NavLink>
+          </li> */}
+          <li>
+            <NavLink
+              className={({ isActive }) => (isActive ? "text-blue-500" : "")}
+              to="/allTripsPage"
+            >
+              {/* <FaUsers className="inline mr-2 text-xl text-red-500" /> */}
+              All Trips Page
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              className={({ isActive }) => (isActive ? " text-blue-500" : "")}
+              to="/touristStories"
+            >
+              Tourist Stories
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              className={({ isActive }) => (isActive ? " text-blue-500" : "")}
+              to="/aboutUs"
+            >
+              about Us
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              className={({ isActive }) => (isActive ? " text-blue-500" : "")}
+              to="/communityPage"
+            >
+              Community Page
             </NavLink>
           </li>
             {/* {
@@ -142,11 +176,10 @@ const Navbar = () => {
         </div>
         <img
           className="w-12 h-12 rounded-full "
-          src="https://i.ibb.co/84zxHrL9/focused-students-using-tablet-discussing-information.jpg"
+          src="https://i.ibb.co/LbPyZDj/istockphoto-2153627742-1024x1024.jpg"
           alt=""
         />
-        <h5 className="btn btn-ghost text-xl"> assignment</h5>
-        
+        <h5 className="btn btn-ghost text-xl"> Tour</h5>
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1">
@@ -171,31 +204,56 @@ const Navbar = () => {
             
             </>
           }
-          <li>
-            <NavLink
-              className={({ isActive }) => (isActive ? " text-blue-500" : "")}
-              to="/packageDetails"
-            >
-              packageDetails
-            </NavLink>
-          </li>
           
           <li>
             <NavLink
               className={({ isActive }) => (isActive ? " text-blue-500" : "")}
               to="/OurPackagesFrom"
             >
-              Our-Packages-From
+              Add-Packages-From
             </NavLink>
           </li>
           {/* <li>
             <NavLink
-              className={({ isActive }) => (isActive ? " text-blue-500" : "")}
-              to="/assignments"
+              className={({ isActive }) => (isActive ? "text-blue-500" : "")}
+              to="/tourGuidesSection"
             >
-              Assignments page
+              Tour GuidesSection
             </NavLink>
           </li> */}
+          <li>
+            <NavLink
+              className={({ isActive }) => (isActive ? "text-blue-500" : "")}
+              to="/allTripsPage"
+            >
+              {/* <FaUsers className="inline mr-2 text-xl text-red-500" /> */}
+              All Trips Page
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              className={({ isActive }) => (isActive ? " text-blue-500" : "")}
+              to="/touristStories"
+            >
+              Tourist Stories
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              className={({ isActive }) => (isActive ? " text-blue-500" : "")}
+              to="/aboutUs"
+            >
+              about Us
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              className={({ isActive }) => (isActive ? " text-blue-500" : "")}
+              to="/communityPage"
+            >
+              Community Page
+            </NavLink>
+          </li>
           {/* {isUserExist?<><li>
                   <NavLink
                     className={({ isActive }) =>
@@ -232,14 +290,14 @@ const Navbar = () => {
                 <h2>{user?.displayName}</h2>
                 <h1>{user?.email}</h1>
                 <ul>
-                <li>
+                {/* <li>
             <NavLink
               className={({ isActive }) => (isActive ? " text-blue-500" : "")}
               to="/packageDetails"
             >
               packageDetails
             </NavLink>
-          </li>
+          </li> */}
                 </ul>
                 <h1 className="text-2xl font-bold"></h1>
                 <button
